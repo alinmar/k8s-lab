@@ -74,7 +74,7 @@ metadata: {name: platform-config, namespace: argocd}
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_USER/k8s-lab.git
+    repoURL: https://github.com/alinmar/k8s-lab.git
     targetRevision: main
     path: platform
   destination: {server: https://kubernetes.default.svc}
