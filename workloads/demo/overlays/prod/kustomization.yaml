@@ -1,7 +1,7 @@
 namespace: demo-prod
 resources: [../../base, extra.yaml]
 images:
-  - {name: demo, newName: ghcr.io/alinmar/k8s-lab-demo, newTag: bootstrap}
+  - {name: demo, newName: ghcr.io/alinmar/k8s-lab-demo, newTag: "bootstrap"}
 replicas:
   - {name: demo, count: 3}
 configMapGenerator:
