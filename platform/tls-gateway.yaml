@@ -1,0 +1,48 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata: {name: selfsigned}
+spec: {selfSigned: {}}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: lab-ca, namespace: cert-manager}
+spec:
+  isCA: true
+  commonName: lab-ca
+  secretName: lab-ca
+  issuerRef: {name: selfsigned, kind: ClusterIssuer}
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata: {name: lab-ca}
+spec:
+  ca: {secretName: lab-ca}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: gateway}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: lab-wildcard, namespace: gateway}
+spec:
+  secretName: lab-wildcard-tls
+  dnsNames: ["*.lab.internal"]
+  issuerRef: {name: lab-ca, kind: ClusterIssuer}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: {name: lab, namespace: gateway}
+spec:
+  gatewayClassName: cilium
+  addresses:
+    - {type: IPAddress, value: 192.168.100.240}
+  listeners:
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: "*.lab.internal"
+      tls:
+        certificateRefs: [{name: lab-wildcard-tls}]
+      allowedRoutes:
+        namespaces: {from: All}
