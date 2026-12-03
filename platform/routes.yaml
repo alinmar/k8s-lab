@@ -7,3 +7,13 @@ spec:
   hostnames: [grafana.lab.internal]
   rules:
     - backendRefs: [{name: monitoring-grafana, port: 80}]
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: argocd, namespace: argocd}
+spec:
+  parentRefs: [{name: lab, namespace: gateway}]
+  hostnames: [argocd.lab.internal]
+  rules:
+    - backendRefs: [{name: argocd-server, port: 80}]
