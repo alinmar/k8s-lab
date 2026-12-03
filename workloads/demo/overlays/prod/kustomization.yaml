@@ -1,8 +1,6 @@
 namespace: demo-prod
-resources: [../../base, extra.yaml]
+resources: [../../base, extra.yaml, hpa.yaml]
 images:
-  - {name: demo, newName: ghcr.io/alinmar/k8s-lab-demo, newTag: "bootstrap"}
-replicas:
-  - {name: demo, count: 3}
+  - {name: demo, newName: ghcr.io/alinmar/k8s-lab-demo, newTag: "e76b9c1dd30f6aae03d8b6e07b56b3254be1d390"}
 configMapGenerator:
   - {name: demo-env, literals: [APP_ENV=prod]}
