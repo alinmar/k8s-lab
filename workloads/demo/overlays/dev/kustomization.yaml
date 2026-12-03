@@ -1,8 +1,17 @@
 namespace: demo-dev
-resources: [../../base, extra.yaml]
+resources:
+- ../../base
+- extra.yaml
 images:
-  - {name: demo, newName: ghcr.io/alinmar/k8s-lab-demo, newTag: bootstrap}
+- name: demo
+  newName: ghcr.io/alinmar/k8s-lab-demo
+  newTag: e76b9c1dd30f6aae03d8b6e07b56b3254be1d390
 replicas:
-  - {name: demo, count: 1}
+- count: 1
+  name: demo
 configMapGenerator:
-  - {name: demo-env, literals: [APP_ENV=dev]}
+- literals:
+  - APP_ENV=dev
+  name: demo-env
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
