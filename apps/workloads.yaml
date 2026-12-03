@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: {name: demo, namespace: argocd}
+spec:
+  generators:
+    - list:
+        elements: [{env: dev}, {env: prod}]
+  template:
+    metadata: {name: "demo-{{env}}"}
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/alinmar/k8s-lab.git
+        targetRevision: main
+        path: "workloads/demo/overlays/{{env}}"
+      destination: {server: https://kubernetes.default.svc, namespace: "demo-{{env}}"}
+      syncPolicy:
+        automated: {prune: true, selfHeal: true}
+        retry: {limit: 10, backoff: {duration: 30s, factor: 2, maxDuration: 5m}}

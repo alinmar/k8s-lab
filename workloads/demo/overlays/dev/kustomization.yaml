@@ -1,0 +1,8 @@
+namespace: demo-dev
+resources: [../../base, extra.yaml]
+images:
+  - {name: demo, newName: ghcr.io/alinmar/k8s-lab-demo, newTag: bootstrap}
+replicas:
+  - {name: demo, count: 1}
+configMapGenerator:
+  - {name: demo-env, literals: [APP_ENV=dev]}
